@@ -1,4 +1,4 @@
 default:
-	nasm -fbin os.asm -o os.bin
-	qemu-system-x86_64 os.bin
-	rm os.bin
+	nasm -f bin ./boot_sect_simple.asm -o ./boot_sect_simple.bin
+	qemu-system-x86_64 ./boot_sect_simple.bin
+	rm ./boot_sect_simple.bin
