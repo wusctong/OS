@@ -1,5 +1,29 @@
+[default_config]
+assembler = "nasm"
+instruction_set = "x86-64"
+
+[opts]
+compiler = "zig"
+diagnostics = true
+default_diagnostics = true
+
 [[project]]
 path = ""
-version = "0.10.1"
 assembler = "nasm"
 instruction_set = "x86"
+
+[project.opts]
+compiler = "zig"
+compile_flags_txt = [
+  "cc",
+  "-x",
+  "assembler-with-cpp",
+  "-g",
+  "-Wall",
+  "-Wextra",
+  "-pedantic",
+  "-pedantic-errors",
+  "-target",
+  "i386-freestanding",
+  "-masm=intel"
+]
