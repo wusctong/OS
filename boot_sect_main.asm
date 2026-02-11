@@ -1,17 +1,25 @@
 [org 0x7c00] ; memory offset
 
-mov ah, 0x0e ; tty mode
-mov al, 'H'
-int 0x10
-mov al, 'e'
-int 0x10
-mov al, 'l'
-int 0x10
-int 0x10
-mov al, 'o'
-int 0x10
+mov bx, WELCOME
+call print
+call print_nl
 
-jmp $ ; jump to current addr (infinite loop)
+mov bx, GOODBYE
+call print
+call print_nl
+
+mov dx, 0x12fe
+call print_hex
+
+jmp $
+
+%include "boot_sect_print.asm"
+%include "boot_sect_print_hex.asm"
+
+WELCOME:
+  db "Welcome to 0OS.", 0
+GOODBYE:
+  db "Goodbye.", 0
 
 times 510 - ($-$$) db 0
 dw 0xaa55
